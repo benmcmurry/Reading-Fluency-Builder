@@ -130,7 +130,13 @@ function clear_local_session(): void
             '/sharedAuth',
         ));
         foreach ($cookiePaths as $path) {
-            setcookie(session_name(), '', time() - 42000, $path, $params['domain'], $params['secure'], $params['httponly']);
+            setcookie(session_name(), '', array(
+                'expires' => time() - 42000,
+                'path' => $path,
+                'secure' => fluencybuilder_session_cookie_secure(),
+                'httponly' => true,
+                'samesite' => 'Lax',
+            ));
         }
     }
     session_destroy();
