@@ -33,10 +33,6 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
     <style>
         body.landing {
             min-height: 100vh;
-            background:
-                radial-gradient(circle at top left, rgba(17, 103, 177, 0.14) 0, rgba(17, 103, 177, 0) 34%),
-                radial-gradient(circle at top right, rgba(95, 111, 133, 0.14) 0, rgba(95, 111, 133, 0) 28%),
-                var(--bg);
         }
 
         .landing-main {
