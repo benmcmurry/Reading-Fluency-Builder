@@ -19,7 +19,7 @@
 .editor-menu {
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-card);
     padding: 0.75rem;
     box-shadow: 0 1px 3px rgba(0, 46, 93, 0.06);
 }
@@ -35,7 +35,7 @@
 
 .editable-box {
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-card);
     background: rgba(255, 255, 255, 0.96);
     padding: 1rem;
     margin-bottom: 1rem;
@@ -52,7 +52,7 @@
 .editable,
 .editable-passage {
     border: 1px dashed #95adc4;
-    border-radius: 0.45rem;
+    border-radius: var(--ui-radius-control);
     background: #f9fcff;
     min-height: 2.25rem;
     padding: 0.55rem;
@@ -66,7 +66,7 @@
 
 .question-box {
     border: 1px solid #bfd3e6;
-    border-radius: 0.6rem;
+    border-radius: var(--ui-radius-card);
     padding: 0.75rem;
     margin-bottom: 0.75rem;
     background: #fcfeff;
@@ -74,22 +74,9 @@
 
 .question-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.4rem;
     justify-content: flex-end;
-}
-
-.button-lite {
-    border: 1px solid var(--border);
-    border-radius: 0.4rem;
-    background: #f5f8fb;
-    padding: 0.35rem 0.55rem;
-    cursor: pointer;
-}
-
-.button-lite.delete {
-    color: #b91c1c;
-    border-color: #ef4444;
-    background: #fff5f5;
 }
 
 #save_dialog {

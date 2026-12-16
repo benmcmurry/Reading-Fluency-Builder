@@ -4,8 +4,7 @@
     --surface-muted: #e8eef5;
     --text: #1f2933;
     --text-muted: #4b5d70;
-    --primary: #1167b1;
-    --primary-hover: #0d4f89;
+    --primary: var(--ui-blue);
     --border: #c8d5e3;
     --focus: #f59e0b;
     --danger: #b91c1c;
@@ -26,7 +25,7 @@ body {
 }
 
 body {
-    font-family: 'Source Sans 3', sans-serif;
+    font-family: var(--ui-font-body);
     color: var(--text);
     padding-top: 0;
     background:
@@ -88,7 +87,7 @@ select {
 .app-title {
     margin: 0;
     font-size: 1.1rem;
-    font-family: 'Atkinson Hyperlegible', 'Shared UI Display', sans-serif;
+    font-family: var(--ui-font-body);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -96,7 +95,7 @@ select {
 
 .icon-btn {
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     background: rgba(255, 255, 255, 0.12);
     width: 2.5rem;
     height: 2.5rem;
@@ -115,7 +114,7 @@ select {
 
 #user {
     border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
+    border-radius: var(--ui-radius-pill);
     padding: 0.4rem 0.8rem;
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
@@ -135,7 +134,7 @@ select {
     width: min(26rem, 85vw);
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     padding: 0.75rem;
     box-shadow: 0 18px 40px rgba(0, 46, 93, 0.22);
     z-index: 25;
@@ -161,7 +160,7 @@ select {
 
 #stats h2 {
     margin: 0 0 0.5rem;
-    font-size: 1rem;
+    font-size: var(--ui-heading-3);
 }
 
 .layout {
@@ -176,7 +175,7 @@ select {
 .panel {
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-card);
     padding: 0.5rem;
     display: none;
     max-height: calc(100vh - 6rem);
@@ -190,7 +189,7 @@ select {
 #search {
     width: 100%;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     padding: 0.55rem;
     margin-bottom: 0.5rem;
 }
@@ -200,7 +199,7 @@ select {
     margin: 0 0 0.5rem;
     padding: 0;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     overflow: hidden;
 }
 
@@ -227,7 +226,7 @@ select {
 
 .reading-list details {
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     margin-bottom: 0.4rem;
     background: #fff;
 }
@@ -259,7 +258,7 @@ select {
 .content-area {
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-card);
     overflow: hidden;
 }
 
@@ -272,7 +271,8 @@ select {
 .nav-btn {
     border: 0;
     border-right: 1px solid var(--border);
-    background: #eff4fa;
+    background: var(--ui-surface);
+    color: var(--ui-navy);
     padding: 0.65rem 0.5rem;
     cursor: pointer;
     font-weight: 700;
@@ -283,7 +283,7 @@ select {
 }
 
 .nav-btn[aria-selected='true'] {
-    background: var(--primary);
+    background: var(--ui-navy);
     color: #fff;
 }
 
@@ -318,7 +318,7 @@ select {
     height: 240px;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     background: #fff;
     padding: 0.75rem;
 }
@@ -339,7 +339,7 @@ select {
 #email {
     width: 100%;
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     padding: 0.55rem;
 }
 
@@ -348,29 +348,6 @@ select {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 0.75rem;
-}
-
-.btn {
-    border: 0;
-    border-radius: 0.5rem;
-    background: var(--primary);
-    color: #fff;
-    padding: 0.55rem 0.85rem;
-    text-decoration: none;
-    cursor: pointer;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 2.5rem;
-}
-
-.btn:hover,
-.btn:focus-visible {
-    background: var(--primary-hover);
-}
-
-.btn--subtle {
-    background: #637489;
 }
 
 .btn-row--sticky {
@@ -399,7 +376,7 @@ select {
 
 .question-box {
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-control);
     margin-bottom: 0.75rem;
     padding: 0.75rem;
 }
@@ -457,7 +434,7 @@ select {
     transform: translate(-50%, -50%);
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: var(--ui-radius-card);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
     width: min(30rem, 92vw);
     padding: 1rem;
@@ -469,7 +446,7 @@ select {
     color: #fff;
     width: 2rem;
     height: 2rem;
-    border-radius: 999px;
+    border-radius: var(--ui-radius-pill);
     cursor: pointer;
 }
 

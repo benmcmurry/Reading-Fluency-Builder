@@ -61,7 +61,7 @@ shared_ui_render_header(array(
     'display_name' => $_SESSION['preferredFirstName'] ?? $_SESSION['name'] ?? $_SESSION['netid'] ?? 'User',
     'auth_href' => '../login.php',
     'logout_href' => '?logout=1',
-    'sign_in_label' => 'Login',
+    'sign_in_label' => 'Log in',
     'sign_out_label' => 'Logout',
     'menu_items' => array(
         array('type' => 'badge', 'label' => 'Editor'),
@@ -73,8 +73,8 @@ shared_ui_render_header(array(
 
 <main class="editor-layout">
     <aside class="editor-menu">
-        <button id="save" class="btn" type="button">Save</button>
-        <button id="new_question" class="btn" type="button">Add Question</button>
+        <button id="save" class="btn-byu" type="button">Save</button>
+        <button id="new_question" class="btn-outline-byu" type="button">Add Question</button>
         <p class="hint">Tip: Ctrl/Cmd + S saves.</p>
         <div id="save_dialog" role="status" aria-live="polite"></div>
     </aside>
@@ -120,9 +120,9 @@ shared_ui_render_header(array(
                 <?php while ($q = $quiz_result->fetch_assoc()): ?>
                     <li class="question-box" data-question-id="<?php echo e($q['question_id']); ?>">
                         <div class="question-actions">
-                            <button type="button" class="button-lite move-up" aria-label="Move question up">Up</button>
-                            <button type="button" class="button-lite move-down" aria-label="Move question down">Down</button>
-                            <button type="button" class="button-lite delete" aria-label="Delete question">Delete</button>
+                            <button type="button" class="btn-outline-byu move-up" aria-label="Move question up">Up</button>
+                            <button type="button" class="btn-outline-byu move-down" aria-label="Move question down">Down</button>
+                            <button type="button" class="btn-danger-byu delete" aria-label="Delete question">Delete</button>
                         </div>
 
                         <label class="label">Stem</label>

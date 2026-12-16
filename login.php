@@ -25,9 +25,6 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reading Fluency Builder</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../shared-ui/theme.css">
     <style>
@@ -52,7 +49,7 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
             border: 1px solid var(--border);
             background: rgba(255, 255, 255, 0.95);
             box-shadow: 0 18px 45px rgba(31, 41, 51, 0.08);
-            border-radius: 1rem;
+            border-radius: var(--ui-radius-panel);
         }
 
         .hero-panel {
@@ -72,20 +69,10 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
             pointer-events: none;
         }
 
-        .eyebrow {
-            margin: 0 0 0.5rem;
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
         .hero-panel h1 {
             margin: 0 0 0.75rem;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.25rem);
-            line-height: 1.06;
+            font-size: var(--ui-heading-1);
+            line-height: 1.2;
             color: var(--text);
         }
 
@@ -116,7 +103,7 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
             width: 0.8rem;
             height: 0.8rem;
             margin-top: 0.4rem;
-            border-radius: 999px;
+            border-radius: var(--ui-radius-pill);
             background: var(--primary);
             flex: 0 0 auto;
             box-shadow: 0 0 0 5px rgba(17, 103, 177, 0.08);
@@ -128,18 +115,15 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
 
         .signin-panel h2 {
             margin: 0 0 0.45rem;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
-            font-size: 1.5rem;
+            font-size: var(--ui-heading-2);
         }
 
         .signin-panel .btn-row {
             margin-top: 1.25rem;
         }
 
-        .signin-panel .btn {
+        .signin-panel .btn-byu {
             width: 100%;
-            min-height: 3rem;
-            font-size: 1rem;
         }
 
         .signin-note {
@@ -154,7 +138,7 @@ $sharedLogo = shared_ui_asset_url('assets/img/elc.png');
             gap: 0.4rem;
             margin-top: 1rem;
             padding: 0.35rem 0.7rem;
-            border-radius: 999px;
+            border-radius: var(--ui-radius-pill);
             background: var(--surface-muted);
             color: var(--text-muted);
             font-size: 0.85rem;
@@ -188,7 +172,7 @@ shared_ui_render_header(array(
     'user' => null,
     'auth_href' => $loginUrl,
     'logout_href' => '',
-    'sign_in_label' => 'Login',
+    'sign_in_label' => 'Log in',
     'sign_out_label' => 'Logout',
 ));
 ?>
@@ -196,7 +180,6 @@ shared_ui_render_header(array(
 <main class="landing-main">
     <div class="landing-grid">
         <section class="hero-panel">
-            <p class="eyebrow">Reading tool</p>
             <h1>Practice passages, measure fluency, and review progress in one place.</h1>
             <p>
                 Reading Fluency Builder helps students work through passages with timed reading, scrolled reading,
@@ -215,14 +198,13 @@ shared_ui_render_header(array(
         </section>
 
         <aside class="signin-panel">
-            <p class="eyebrow">Sign in</p>
             <h2>Continue to Reading Fluency Builder</h2>
             <p>
                 Use your BYU account to open the app. If you were sent here from a specific passage or editor page,
                 you will be returned there after sign-in.
             </p>
             <div class="btn-row">
-                <a class="btn" href="<?php echo htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8'); ?>">Login</a>
+                <a class="btn-byu" href="<?php echo htmlspecialchars($loginUrl, ENT_QUOTES, 'UTF-8'); ?>">Log in with BYU</a>
             </div>
             <p class="signin-note">
                 If you already signed in on another page, refreshing should take you straight into the app.
@@ -236,7 +218,7 @@ shared_ui_render_footer(array(
         array(
             'title' => 'Reading Fluency Builder',
             'items' => array(
-                array('label' => 'Login', 'href' => $loginUrl),
+                array('label' => 'Log in', 'href' => $loginUrl),
             ),
         ),
         array(

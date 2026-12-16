@@ -98,9 +98,6 @@ if ($editor) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo e($title); ?></title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../shared-ui/theme.css">
     <script defer src="<?= e(shared_ui_asset_url('ui.js')) ?>"></script>
@@ -118,7 +115,7 @@ shared_ui_render_header(array(
     'display_name' => $_SESSION['preferredFirstName'] ?? $_SESSION['name'] ?? $_SESSION['netid'] ?? 'User',
     'auth_href' => 'login.php',
     'logout_href' => '?logout=1',
-    'sign_in_label' => 'Login',
+    'sign_in_label' => 'Log in',
     'sign_out_label' => 'Logout',
     'menu_items' => $userMenuItems,
 ));
@@ -131,7 +128,7 @@ shared_ui_render_header(array(
             <p><strong>Timed Reading:</strong> <span class="timed_reading">Time: <?php echo e($timed_reading_time); ?> WPM: <?php echo e($timed_reading_wpm); ?></span></p>
             <p><strong>Scrolled Reading WPM:</strong> <span class="scrolled_reading"><?php echo e($scrolled_reading); ?></span></p>
             <p><strong>Quiz Score:</strong> <span class="comprehension_quiz"><?php echo e($comprehension_quiz); ?></span></p>
-            <button id="email_results" type="button" class="btn popup_link">Email Results</button>
+            <button id="email_results" type="button" class="btn-outline-byu popup_link">Email Results</button>
         </section>
     <?php endif; ?>
 
@@ -176,8 +173,8 @@ shared_ui_render_header(array(
                     <label for="userSpeed" class="field-label">Rate (WPM)</label>
                     <input id="userSpeed" type="number" inputmode="numeric" min="100" value="300">
                     <div class="btn-row">
-                        <button class="btn" id="go" type="button">Go</button>
-                        <a class="btn btn--subtle" id="reset-scroller" href="index.php?passage_id=<?php echo e($passage_id); ?>&page=scroller">Reset</a>
+                        <button class="btn-byu" id="go" type="button">Go</button>
+                        <a class="btn-outline-byu" id="reset-scroller" href="index.php?passage_id=<?php echo e($passage_id); ?>&page=scroller">Reset</a>
                     </div>
                 </div>
             </section>
@@ -185,9 +182,9 @@ shared_ui_render_header(array(
             <section class="page" id="timer">
                 <p class="instructions">Press Start, read the passage, then press Stop.</p>
                 <div class="btn-row btn-row--sticky">
-                    <button class="btn" id="start-timer" type="button">Start</button>
-                    <button class="btn" id="stop-timer" type="button" hidden>Stop</button>
-                    <a class="btn btn--subtle" id="timer-results" href="index.php?passage_id=<?php echo e($passage_id); ?>&page=timer" hidden>Reset</a>
+                    <button class="btn-byu" id="start-timer" type="button">Start</button>
+                    <button class="btn-byu" id="stop-timer" type="button" hidden>Stop</button>
+                    <a class="btn-outline-byu" id="timer-results" href="index.php?passage_id=<?php echo e($passage_id); ?>&page=timer" hidden>Reset</a>
                 </div>
                 <article class="text-content"><?php echo $passage_html; ?></article>
             </section>
@@ -235,7 +232,7 @@ shared_ui_render_header(array(
                 }
                 ?>
                 <div class="btn-row">
-                    <button id="check-answers" class="btn" type="button">Check Answers</button>
+                    <button id="check-answers" class="btn-byu" type="button">Check Answers</button>
                 </div>
             </section>
 
@@ -275,7 +272,7 @@ shared_ui_render_header(array(
         <label for="email">Email</label>
         <input type="email" id="email" name="email" required>
     </form>
-    <button class="btn" id="send_email" type="button">Send Email</button>
+    <button class="btn-byu" id="send_email" type="button">Send Email</button>
     <div id="sent" class="response" role="status" aria-live="polite"></div>
 </section>
 
@@ -294,7 +291,7 @@ shared_ui_render_footer(array(
             'title' => 'Reading Fluency Builder',
             'items' => array(
                 array('label' => 'Passages', 'href' => 'index.php'),
-                array('label' => 'Login', 'href' => 'login.php'),
+                array('label' => 'Log in', 'href' => 'login.php'),
             ),
         ),
         array(
