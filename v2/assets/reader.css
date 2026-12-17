@@ -1,0 +1,9 @@
+.fbv2-reader { border: 1px solid var(--ui-border, #ccd2d8); border-radius: var(--ui-radius-card); padding: 1.25rem; background: var(--ui-surface, #fff); }
+.fbv2-reader:focus-visible { outline: 3px solid var(--ui-blue, #2869a5); outline-offset: 3px; }
+.fbv2-reader-toolbar, .fbv2-reader-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.fbv2-reader-toolbar label { display: inline-flex; align-items: center; gap: .4rem; }
+.fbv2-reader-toolbar input { width: 5.5rem; }
+.fbv2-reader-stage { display: grid; place-items: center; min-height: 10rem; margin: 1rem 0 .4rem; padding: 1.5rem; border-radius: var(--ui-radius-card); background: var(--ui-surface-alt, #f4f6f8); color: var(--ui-ink, #1a2530); font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.25; text-align: center; white-space: pre-wrap; }
+.fbv2-reader-progress { margin: 0 0 1rem; color: var(--ui-muted, #52606c); }
+.fbv2-reader-hint, .fbv2-reader-status { color: var(--ui-muted, #52606c); font-size: .9rem; }
+@media (max-width: 600px) { .fbv2-reader-stage { min-height: 8rem; padding: 1rem; } }
